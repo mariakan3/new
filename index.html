@@ -2,7 +2,7 @@
 <html lang="el">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Atelier Glow Athens | Εορταστικά Πακέτα & Κρατήσεις</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,10 +20,17 @@
       --radius: 16px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -43,16 +50,18 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
       padding-bottom: 90px;
       position: relative;
+      overflow-x: hidden;
     }
 
     .top-banner {
       background-color: var(--primary);
       color: #FAF7F2;
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      padding: 10px 16px;
-      letter-spacing: 0.3px;
+      padding: 10px 12px;
+      letter-spacing: 0.2px;
+      word-wrap: break-word;
     }
 
     .top-banner span {
@@ -60,7 +69,7 @@
     }
 
     header {
-      padding: 28px 20px 22px;
+      padding: 24px 16px 20px;
       text-align: center;
       background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%);
       border-bottom: 1px solid var(--border);
@@ -70,18 +79,18 @@
       display: inline-block;
       background-color: var(--accent-light);
       color: var(--accent);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 5px 12px;
       border-radius: 999px;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.2rem;
+      font-size: 2rem;
       font-weight: 700;
       color: var(--primary);
       line-height: 1.15;
@@ -89,30 +98,32 @@
     }
 
     .subtitle {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--muted);
-      max-width: 360px;
-      margin: 0 auto 20px;
+      max-width: 100%;
+      margin: 0 auto 18px;
     }
 
     .quick-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
+      width: 100%;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 13px 16px;
+      gap: 6px;
+      padding: 12px 10px;
       border-radius: 12px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       border: none;
+      width: 100%;
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
@@ -132,19 +143,20 @@
     }
 
     .section {
-      padding: 24px 20px 8px;
+      padding: 22px 16px 8px;
+      width: 100%;
     }
 
     .section-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 700;
       color: var(--primary);
       margin-bottom: 4px;
     }
 
     .section-desc {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       margin-bottom: 16px;
     }
@@ -153,9 +165,10 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 14px;
       position: relative;
+      width: 100%;
     }
 
     .card.featured {
@@ -166,10 +179,10 @@
     .card-tag {
       position: absolute;
       top: -10px;
-      right: 16px;
+      right: 14px;
       background: var(--accent);
       color: #FFF;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
@@ -180,23 +193,24 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 8px;
     }
 
     .card-title {
       font-weight: 700;
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       color: var(--primary);
+      word-break: break-word;
     }
 
     .price-box {
       text-align: right;
-      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .old-price {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #999;
       text-decoration: line-through;
       display: block;
@@ -204,26 +218,27 @@
 
     .new-price {
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: var(--accent);
     }
 
     .card-body {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .card-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px dashed var(--border);
+      gap: 8px;
     }
 
     .duration {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       font-weight: 500;
     }
@@ -231,12 +246,13 @@
     .select-btn {
       background-color: var(--accent-light);
       color: var(--primary);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 10px;
       border: none;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .select-btn:hover {
@@ -248,28 +264,29 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 16px;
+      width: 100%;
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--primary);
     }
 
     input, select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 16px; /* Αποτρέπει το αυτόματο zoom στο iPhone όταν πατάς πάνω του */
       background-color: var(--bg);
       color: var(--text);
     }
@@ -284,15 +301,21 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      font-size: 0.86rem;
+      padding: 16px;
+      font-size: 0.84rem;
+      width: 100%;
     }
 
     .info-row {
       display: flex;
       justify-content: space-between;
+      gap: 10px;
       padding: 8px 0;
       border-bottom: 1px solid var(--border);
+    }
+
+    .info-row strong {
+      text-align: right;
     }
 
     .info-row:last-child {
@@ -302,25 +325,24 @@
     .sticky-bar {
       position: fixed;
       bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
-      padding: 12px 20px;
-      display: flex;
-      gap: 10px;
+      padding: 10px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       z-index: 100;
-    }
-
-    .sticky-bar .btn {
-      flex: 1;
     }
 
     footer {
       text-align: center;
-      padding: 24px 20px 10px;
-      font-size: 0.78rem;
+      padding: 20px 16px 10px;
+      font-size: 0.76rem;
       color: var(--muted);
     }
   </style>
@@ -419,7 +441,7 @@
             <input type="text" id="date" placeholder="π.χ. Πέμπτη απόγευμα μετά τις 17:00" required />
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+          <button type="submit" class="btn btn-primary" style="margin-top: 6px;">
             Αποστολή Κράτησης στο WhatsApp
           </button>
         </form>
@@ -466,7 +488,7 @@
       const service = document.getElementById('service').value;
       const name = document.getElementById('name').value;
       const date = document.getElementById('date').value;
-      const phone = "306900000000"; // Αντικαθίσταται με το τηλέφωνο του πελάτη
+      const phone = "306900000000";
 
       const message = `Καλησπέρα! Θα ήθελα να κλείσω ραντεβού:\n• Υπηρεσία: ${service}\n• Όνομα: ${name}\n• Προτίμηση: ${date}`;
       const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
