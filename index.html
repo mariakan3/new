@@ -69,10 +69,44 @@
     }
 
     header {
-      padding: 24px 16px 20px;
+      padding: 16px 16px 20px;
       text-align: center;
       background: linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%);
       border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background-color: var(--accent-light);
+      border-radius: 999px;
+      padding: 3px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background-color: var(--primary);
+      color: #FFFFFF;
     }
 
     .badge {
@@ -85,7 +119,6 @@
       border-radius: 999px;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      margin-bottom: 10px;
     }
 
     h1 {
@@ -286,7 +319,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       font-family: inherit;
-      font-size: 16px; /* Αποτρέπει το αυτόματο zoom στο iPhone όταν πατάς πάνω του */
+      font-size: 16px;
       background-color: var(--bg);
       color: var(--text);
     }
@@ -350,24 +383,31 @@
 <body>
 
   <div class="mobile-shell">
-    <div class="top-banner">
+    <div class="top-banner" id="top-banner">
       🎄 Περιορισμένα ραντεβού έως 31/12 — <span>-25% στα Festive Packs</span>
     </div>
 
     <header>
-      <div class="badge">Κολωνάκι • Αθήνα</div>
+      <div class="header-top-row">
+        <div class="badge" data-i18n="locationBadge">Κολωνάκι • Αθήνα</div>
+        <div class="lang-switch" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" id="btn-el" onclick="setLanguage('el')">GR</button>
+          <button type="button" class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+        </div>
+      </div>
+
       <h1>Atelier Glow Athens</h1>
-      <p class="subtitle">Εορταστικές θεραπείες λάμψης, περιποίηση άκρων & gift cards για τις γιορτές.</p>
+      <p class="subtitle" data-i18n="subtitle">Εορταστικές θεραπείες λάμψης, περιποίηση άκρων & gift cards για τις γιορτές.</p>
       
       <div class="quick-actions">
-        <a href="#booking" class="btn btn-primary">Κλείσε Ραντεβού</a>
-        <a href="tel:+302100000000" class="btn btn-outline">📞 Κλήση</a>
+        <a href="#booking" class="btn btn-primary" data-i18n="bookBtn">Κλείσε Ραντεβού</a>
+        <a href="tel:+302100000000" class="btn btn-outline" data-i18n="callBtn">📞 Κλήση</a>
       </div>
     </header>
 
     <section class="section">
-      <h2 class="section-title">Εορταστικά Πακέτα</h2>
-      <p class="section-desc">Επίλεξε το πακέτο σου και κατοχύρωσε ώρα online.</p>
+      <h2 class="section-title" data-i18n="packsTitle">Εορταστικά Πακέτα</h2>
+      <p class="section-desc" data-i18n="packsDesc">Επίλεξε το πακέτο σου και κατοχύρωσε ώρα online.</p>
 
       <div class="card featured">
         <span class="card-tag">BEST SELLER</span>
@@ -378,70 +418,70 @@
             <span class="new-price">69€</span>
           </div>
         </div>
-        <p class="card-body">Βαθιά ενυδάτωση με υαλουρονικό, λάμψη πριν το ρεβεγιόν και σχηματισμός φρυδιών.</p>
+        <p class="card-body" data-i18n="card1Body">Βαθιά ενυδάτωση με υαλουρονικό, λάμψη πριν το ρεβεγιόν και σχηματισμός φρυδιών.</p>
         <div class="card-footer">
-          <span class="duration">⏱ 60 λεπτά</span>
-          <button class="select-btn" onclick="selectService('Holiday Glass-Skin Facial + Brow Styling (69€)')">Επιλογή →</button>
+          <span class="duration" data-i18n="card1Dur">⏱ 60 λεπτά</span>
+          <button class="select-btn" data-i18n="selectBtn" onclick="selectService('Holiday Glass-Skin Facial + Brow Styling (69€)')">Επιλογή →</button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">Festive Mani-Pedi Spa (Ημιμόνιμο)</div>
+          <div class="card-title" data-i18n="card2Title">Festive Mani-Pedi Spa (Ημιμόνιμο)</div>
           <div class="price-box">
             <span class="old-price">55€</span>
             <span class="new-price">42€</span>
           </div>
         </div>
-        <p class="card-body">Ολοκληρωμένη περιποίηση χεριών και ποδιών με γιορτινές αποχρώσεις ή nail art.</p>
+        <p class="card-body" data-i18n="card2Body">Ολοκληρωμένη περιποίηση χεριών και ποδιών με γιορτινές αποχρώσεις ή nail art.</p>
         <div class="card-footer">
-          <span class="duration">⏱ 75 λεπτά</span>
-          <button class="select-btn" onclick="selectService('Festive Mani-Pedi Spa (42€)')">Επιλογή →</button>
+          <span class="duration" data-i18n="card2Dur">⏱ 75 λεπτά</span>
+          <button class="select-btn" data-i18n="selectBtn" onclick="selectService('Festive Mani-Pedi Spa (42€)')">Επιλογή →</button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">🎄 E-Gift Card Δώρου</div>
+          <div class="card-title" data-i18n="card3Title">🎄 E-Gift Card Δώρου</div>
           <div class="price-box">
-            <span class="new-price">Από 40€</span>
+            <span class="new-price" data-i18n="card3Price">Από 40€</span>
           </div>
         </div>
-        <p class="card-body">Χάρισε μια εμπειρία χαλάρωσης. Αποστέλλεται άμεσα στο email ή στο κινητό του παραλήπτη.</p>
+        <p class="card-body" data-i18n="card3Body">Χάρισε μια εμπειρία χαλάρωσης. Αποστέλλεται άμεσα στο email ή στο κινητό του παραλήπτη.</p>
         <div class="card-footer">
-          <span class="duration">🎁 Άμεση αποστολή</span>
-          <button class="select-btn" onclick="selectService('E-Gift Card Δώρου')">Αγορά →</button>
+          <span class="duration" data-i18n="card3Dur">🎁 Άμεση αποστολή</span>
+          <button class="select-btn" data-i18n="buyBtn" onclick="selectService('E-Gift Card (40€+)')">Αγορά →</button>
         </div>
       </div>
     </section>
 
     <section class="section" id="booking">
-      <h2 class="section-title">Άμεση Κράτηση</h2>
-      <p class="section-desc">Συμπλήρωσε τα στοιχεία σου και στείλε το αίτημα με 1 κλικ.</p>
+      <h2 class="section-title" data-i18n="bookingTitle">Άμεση Κράτηση</h2>
+      <p class="section-desc" data-i18n="bookingDesc">Συμπλήρωσε τα στοιχεία σου και στείλε το αίτημα με 1 κλικ.</p>
 
       <div class="booking-box">
         <form onsubmit="sendToWhatsApp(event)">
           <div class="form-group">
-            <label for="service">Υπηρεσία / Πακέτο</label>
+            <label for="service" data-i18n="labelService">Υπηρεσία / Πακέτο</label>
             <select id="service" required>
               <option value="Holiday Glass-Skin Facial + Brow Styling (69€)">Holiday Glass-Skin Facial + Brow Styling (69€)</option>
               <option value="Festive Mani-Pedi Spa (42€)">Festive Mani-Pedi Spa (42€)</option>
-              <option value="E-Gift Card Δώρου">E-Gift Card Δώρου</option>
-              <option value="Άλλη υπηρεσία">Άλλη υπηρεσία</option>
+              <option value="E-Gift Card (40€+)" id="opt-gift">E-Gift Card Δώρου</option>
+              <option value="Other / Άλλη υπηρεσία" id="opt-other">Άλλη υπηρεσία</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="name">Ονοματεπώνυμο</label>
+            <label for="name" data-i18n="labelName">Ονοματεπώνυμο</label>
             <input type="text" id="name" placeholder="π.χ. Ελένη Παπαδοπούλου" required />
           </div>
 
           <div class="form-group">
-            <label for="date">Επιθυμητή Ημέρα & Ώρα</label>
+            <label for="date" data-i18n="labelDate">Επιθυμητή Ημέρα & Ώρα</label>
             <input type="text" id="date" placeholder="π.χ. Πέμπτη απόγευμα μετά τις 17:00" required />
           </div>
 
-          <button type="submit" class="btn btn-primary" style="margin-top: 6px;">
+          <button type="submit" class="btn btn-primary" style="margin-top: 6px;" data-i18n="submitBtn">
             Αποστολή Κράτησης στο WhatsApp
           </button>
         </form>
@@ -449,19 +489,19 @@
     </section>
 
     <section class="section">
-      <h2 class="section-title">Εορταστικό Ωράριο & Τοποθεσία</h2>
+      <h2 class="section-title" data-i18n="hoursTitle">Εορταστικό Ωράριο & Τοποθεσία</h2>
       <div class="info-grid">
         <div class="info-row">
-          <span>Δευτέρα – Παρασκευή</span>
+          <span data-i18n="daysWeek">Δευτέρα – Παρασκευή</span>
           <strong>10:00 – 21:00</strong>
         </div>
         <div class="info-row">
-          <span>Σάββατο & Κυριακή</span>
+          <span data-i18n="daysWeekend">Σάββατο & Κυριακή</span>
           <strong>10:00 – 19:00</strong>
         </div>
         <div class="info-row">
-          <span>Διεύθυνση</span>
-          <strong>Πατριάρχου Ιωακείμ 24, Αθήνα</strong>
+          <span data-i18n="labelAddress">Διεύθυνση</span>
+          <strong data-i18n="addressVal">Πατριάρχου Ιωακείμ 24, Αθήνα</strong>
         </div>
       </div>
     </section>
@@ -471,12 +511,114 @@
     </footer>
 
     <div class="sticky-bar">
-      <a href="#booking" class="btn btn-primary">Κλείσε Τώρα</a>
-      <a href="https://maps.google.com/?q=Kolonaki+Athens" target="_blank" class="btn btn-outline">📍 Χάρτης</a>
+      <a href="#booking" class="btn btn-primary" data-i18n="stickyBook">Κλείσε Τώρα</a>
+      <a href="https://maps.google.com/?q=Kolonaki+Athens" target="_blank" class="btn btn-outline" data-i18n="stickyMap">📍 Χάρτης</a>
     </div>
   </div>
 
   <script>
+    let currentLang = 'el';
+
+    const translations = {
+      el: {
+        banner: '🎄 Περιορισμένα ραντεβού έως 31/12 — <span>-25% στα Festive Packs</span>',
+        locationBadge: 'Κολωνάκι • Αθήνα',
+        subtitle: 'Εορταστικές θεραπείες λάμψης, περιποίηση άκρων & gift cards για τις γιορτές.',
+        bookBtn: 'Κλείσε Ραντεβού',
+        callBtn: '📞 Κλήση',
+        packsTitle: 'Εορταστικά Πακέτα',
+        packsDesc: 'Επίλεξε το πακέτο σου και κατοχύρωσε ώρα online.',
+        card1Body: 'Βαθιά ενυδάτωση με υαλουρονικό, λάμψη πριν το ρεβεγιόν και σχηματισμός φρυδιών.',
+        card1Dur: '⏱ 60 λεπτά',
+        card2Title: 'Festive Mani-Pedi Spa (Ημιμόνιμο)',
+        card2Body: 'Ολοκληρωμένη περιποίηση χεριών και ποδιών με γιορτινές αποχρώσεις ή nail art.',
+        card2Dur: '⏱ 75 λεπτά',
+        card3Title: '🎄 E-Gift Card Δώρου',
+        card3Price: 'Από 40€',
+        card3Body: 'Χάρισε μια εμπειρία χαλάρωσης. Αποστέλλεται άμεσα στο email ή στο κινητό του παραλήπτη.',
+        card3Dur: '🎁 Άμεση αποστολή',
+        selectBtn: 'Επιλογή →',
+        buyBtn: 'Αγορά →',
+        bookingTitle: 'Άμεση Κράτηση',
+        bookingDesc: 'Συμπλήρωσε τα στοιχεία σου και στείλε το αίτημα με 1 κλικ.',
+        labelService: 'Υπηρεσία / Πακέτο',
+        labelName: 'Ονοματεπώνυμο',
+        namePlaceholder: 'π.χ. Ελένη Παπαδοπούλου',
+        labelDate: 'Επιθυμητή Ημέρα & Ώρα',
+        datePlaceholder: 'π.χ. Πέμπτη απόγευμα μετά τις 17:00',
+        submitBtn: 'Αποστολή Κράτησης στο WhatsApp',
+        hoursTitle: 'Εορταστικό Ωράριο & Τοποθεσία',
+        daysWeek: 'Δευτέρα – Παρασκευή',
+        daysWeekend: 'Σάββατο & Κυριακή',
+        labelAddress: 'Διεύθυνση',
+        addressVal: 'Πατριάρχου Ιωακείμ 24, Αθήνα',
+        stickyBook: 'Κλείσε Τώρα',
+        stickyMap: '📍 Χάρτης',
+        optGift: 'E-Gift Card Δώρου',
+        optOther: 'Άλλη υπηρεσία'
+      },
+      en: {
+        banner: '🎄 Limited slots until Dec 31 — <span>-25% on Festive Packs</span>',
+        locationBadge: 'Kolonaki • Athens',
+        subtitle: 'Festive glow facials, nail care & holiday gift cards in the heart of Athens.',
+        bookBtn: 'Book Now',
+        callBtn: '📞 Call',
+        packsTitle: 'Festive Packages',
+        packsDesc: 'Choose your treatment package and request your slot online.',
+        card1Body: 'Deep hyaluronic hydration for pre-NYE glow paired with precision brow shaping.',
+        card1Dur: '⏱ 60 mins',
+        card2Title: 'Festive Mani-Pedi Spa (Gel Polish)',
+        card2Body: 'Complete hand & foot pampering with holiday shades or custom nail art.',
+        card2Dur: '⏱ 75 mins',
+        card3Title: '🎄 Digital E-Gift Card',
+        card3Price: 'From 40€',
+        card3Body: 'Gift a moment of relaxation. Delivered instantly via email or SMS to your loved ones.',
+        card3Dur: '🎁 Instant delivery',
+        selectBtn: 'Select →',
+        buyBtn: 'Buy →',
+        bookingTitle: 'Instant Booking',
+        bookingDesc: 'Fill in your details and send your request in 1 click.',
+        labelService: 'Service / Package',
+        labelName: 'Full Name',
+        namePlaceholder: 'e.g. Elena Papadopoulou',
+        labelDate: 'Preferred Day & Time',
+        datePlaceholder: 'e.g. Thursday afternoon after 5:00 PM',
+        submitBtn: 'Send Booking via WhatsApp',
+        hoursTitle: 'Holiday Hours & Location',
+        daysWeek: 'Monday – Friday',
+        daysWeekend: 'Saturday & Sunday',
+        labelAddress: 'Address',
+        addressVal: '24 Patriarchou Ioakeim, Athens',
+        stickyBook: 'Book Now',
+        stickyMap: '📍 Map',
+        optGift: 'Digital E-Gift Card',
+        optOther: 'Other service'
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.getElementById('btn-el').classList.toggle('active', lang === 'el');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      const t = translations[lang];
+      document.getElementById('top-banner').innerHTML = t.banner;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) {
+          el.textContent = t[key];
+        }
+      });
+
+      document.getElementById('name').placeholder = t.namePlaceholder;
+      document.getElementById('date').placeholder = t.datePlaceholder;
+      document.getElementById('opt-gift').textContent = t.optGift;
+      document.getElementById('opt-other').textContent = t.optOther;
+    }
+
     function selectService(serviceName) {
       const select = document.getElementById('service');
       select.value = serviceName;
@@ -490,7 +632,10 @@
       const date = document.getElementById('date').value;
       const phone = "306900000000";
 
-      const message = `Καλησπέρα! Θα ήθελα να κλείσω ραντεβού:\n• Υπηρεσία: ${service}\n• Όνομα: ${name}\n• Προτίμηση: ${date}`;
+      const message = currentLang === 'el'
+        ? `Καλησπέρα! Θα ήθελα να κλείσω ραντεβού:\n• Υπηρεσία: ${service}\n• Όνομα: ${name}\n• Προτίμηση: ${date}`
+        : `Hello! I would like to book an appointment:\n• Service: ${service}\n• Name: ${name}\n• Preferred time: ${date}`;
+
       const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
       window.open(url, '_blank');
     }
